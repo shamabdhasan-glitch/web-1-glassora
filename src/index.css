@@ -3,24 +3,38 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* ================= NAVBAR ================= */
+
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 8px 50px;
-  background: white;
-  min-height: 60px;
+  padding: 10px 60px;
+  background: #f2ede5;
+ border-bottom: 1px solid #e0d6c8;
+
+   padding-right: 150px;
+
+  height: 70px;        
+  min-height: unset;   
+  overflow: hidden;  
   box-sizing: border-box;
+
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 .navbar__logo {
+  height: 70px;
   display: flex;
   align-items: center;
+  overflow: hidden;
 }
 
+
 .navbar__logo img {
-  height: 80px;
+  height: 78px;        
   width: auto;
   display: block;
 }
@@ -28,7 +42,8 @@ body {
 .navbar__links {
   list-style: none;
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 26px;
   margin: 0;
   padding: 0;
 }
@@ -39,7 +54,18 @@ body {
   font-weight: 700;
 }
 
-/* ================= HERO ================= */
+.navbar__links a {
+  color: #3a2f2a; 
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.navbar__links a:hover {
+  background: #efe7dc; 
+}
+
+
 .hero {
   display: flex;
   width: 100%;
@@ -72,7 +98,7 @@ body {
   object-fit: cover;
 }
 
-/* ================= CATEGORIES ================= */
+
 .categories {
   padding: 80px;
   background: #ffffff;
@@ -91,7 +117,7 @@ body {
   border-radius: 16px;
 }
 
-/* ================= FEATURED PRODUCTS ================= */
+
 .featured {
   padding: 80px;
   background: #f8f9fa;
@@ -99,7 +125,7 @@ body {
 
 .featured__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 كروت فقط */
+  grid-template-columns: repeat(4, 1fr); 
   gap: 30px;
 }
 
@@ -127,7 +153,6 @@ body {
   font-weight: 600;
 }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .featured__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -139,7 +164,7 @@ body {
     grid-template-columns: 1fr;
   }
 }
-/* ================= HERO BUTTONS ================= */
+
 
 .hero__buttons {
   display: flex;
@@ -150,29 +175,85 @@ body {
 .btn {
   border: 0;
   padding: 12px 20px;
-  border-radius: 999px; /* هذا اللي بخليها بيضاوي */
+  border-radius: 999px; 
   cursor: pointer;
   font-weight: 700;
   font-size: 14px;
 }
 
-/* الزر الغامق */
 .btn--primary {
   background: #0b3a67;
   color: white;
 }
 
-/* الزر الفاتح */
+
 .btn--secondary {
   background: rgba(255, 255, 255, 0.9);
   color: #0b3a67;
 }
-/* إزالة الخط من كل الروابط */
+
 a {
   text-decoration: none;
 }
 
-/* أو إذا بدكها بس للأزرار */
+
 .hero__buttons a {
   text-decoration: none;
+}
+
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid #d6c4aa;
+  background: #f3efe8;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.qty-btn:hover {
+  background: #e6dccb;
+}
+
+
+.qty-number {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+}
+
+
+.remove-btn {
+  background: transparent;
+  border: 1px solid #e0d6c8;
+  color: #7a2e2e;
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #ffe5e5;
+  border-color: #ffb4b4;
+}
+
+
+.clear-btn {
+  background: #efe7dc;
+  border: 1px solid #d6c4aa;
+  color: #3a2f2a;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: #e0d6c8;
 }
