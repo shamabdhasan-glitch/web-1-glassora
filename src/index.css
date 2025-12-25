@@ -99,7 +99,7 @@ body {
 
 .featured__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 كروت فقط */
+  grid-template-columns: repeat(3, 1fr); /* 4 كروت فقط */
   gap: 30px;
 }
 
@@ -175,4 +175,67 @@ a {
 /* أو إذا بدكها بس للأزرار */
 .hero__buttons a {
   text-decoration: none;
+}
+.pd {
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.pd__card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+}
+
+.pd__img {
+  width: 100%;
+  height: 300px;         /* نفس فكرة الكارد */
+  object-fit: contain;   /* مهم عشان ما تكبر وتقص */
+}
+
+.pd__title {
+  margin: 0 0 8px 0;
+}
+
+.pd__price {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 18px 0;
+}
+
+.pd__section {
+  margin-top: 18px;
+}
+
+.pd__label {
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.pd__pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pd__pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pd__pill--active {
+  border: 2px solid #0b3a67;
+}
+
+.pd__select {
+  padding: 10px;
+  width: 220px;
 }

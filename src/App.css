@@ -9,10 +9,10 @@ body {
   justify-content: space-between;
   align-items: center;
 
-  padding: 4px 50px;      /* أنحف */
+  padding: 4px 50px; /* أنحف */
   background: white;
 
-  min-height: 50px;       /* ارتفاع خفيف ثابت */
+  min-height: 50px; /* ارتفاع خفيف ثابت */
   box-sizing: border-box;
 }
 
@@ -23,7 +23,7 @@ body {
 }
 
 .navbar__logo img {
-  height: 80px;           
+  height: 80px;
   width: auto;
   display: block;
 }
@@ -178,9 +178,10 @@ body {
   margin-bottom: 40px;
 }
 
+/* ✅✅ التعديل هون عشان يصير 3 فوق و3 تحت حتى لو صور مختلفة */
 .featured__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 أعمدة = 6 كروت يصيرو 3 فوق + 3 تحت */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 30px;
 }
 
@@ -191,12 +192,15 @@ body {
   text-align: center;
 }
 
+/* ✅✅ التعديل هون عشان الصور ما تطلع كبيرة وتخرب صفوف */
 .product-card img {
   width: 100%;
   height: 220px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 12px;
   margin-bottom: 14px;
+  background: white;
+  display: block;
 }
 
 .product-card h4 {
@@ -234,6 +238,7 @@ body {
     padding: 40px 20px;
   }
 }
+
 /* ✅ عشان Links تبع Navbar ما يطلع شكلهم أزرق ومسطّر */
 .navbar__links a {
   color: inherit;

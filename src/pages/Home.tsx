@@ -96,6 +96,28 @@ function Home() {
           <div className="product-card">
             <img src="/p6.jpg" alt="Cat Eye Frame" />
             <h4>Cat Eye Frame</h4>
+
+<div className="product-card">
+  <img src="/p7.jpg" alt="New Glasses 7" />
+  <h4>New Glasses 7</h4>
+</div>
+
+<div className="product-card">
+  <img src="/p8.jpg" alt="New Glasses 8" />
+  <h4>New Glasses 8</h4>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
             
           </div>
         </div>
