@@ -1,120 +1,130 @@
-import { useEffect, useMemo, useState } from "react";
-
+import { useEffect, useState } from "react";
 type CartItem = {
-  id: number;
+  id: string;
   name: string;
-  price: number;
-  img: string;
+  price: string;
+  image: string;
+  color: string;
+  size: string;
   quantity: number;
 };
 
 function Cart() {
-  const [cart, setCart] = useState<CartItem[]>([]);
-
-  function refresh() {
-    const stored = JSON.parse(localStorage.getItem("cart") || "[]");
-    setCart(stored);
-  }
-
-  function save(next: CartItem[]) {
-    localStorage.setItem("cart", JSON.stringify(next));
-    setCart(next);
-    window.dispatchEvent(new Event("cart:updated"));
-  }
+  const [items, setItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
-    refresh();
-
-    const onUpdated = () => refresh();
-    const onStorage = (e: StorageEvent) => {
-      if (e.key === "cart") refresh();
-    };
-
-    window.addEventListener("cart:updated", onUpdated);
-    window.addEventListener("storage", onStorage);
-
-    return () => {
-      window.removeEventListener("cart:updated", onUpdated);
-      window.removeEventListener("storage", onStorage);
-    };
+    const data = JSON.parse(localStorage.getItem("cartItems") || "[]");
+    setItems(data);
   }, []);
 
-  const total = useMemo(
-    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [cart]
-  );
+  const updateStorage = (newItems: CartItem[]) => {
+    setItems(newItems);
+    localStorage.setItem("cartItems", JSON.stringify(newItems));
+  };
 
-  function inc(id: number) {
-    const next = cart.map((it) =>
-      it.id === id ? { ...it, quantity: it.quantity + 1 } : it
+  const increaseQty = (index: number) => {
+    const newItems = [...items];
+    newItems[index].quantity += 1;
+    updateStorage(newItems);
+  };
+
+  const decreaseQty = (index: number) => {
+    const newItems = [...items];
+    if (newItems[index].quantity > 1) {
+      newItems[index].quantity -= 1;
+      updateStorage(newItems);
+    }
+  };
+
+  const removeItem = (index: number) => {
+    const newItems = items.filter((_, i) => i !== index);
+    updateStorage(newItems);
+  };
+
+  const total = items.reduce((sum, item) => {
+    const numPrice = Number(item.price.replace("$", ""));
+    return sum + numPrice * item.quantity;
+  }, 0);
+
+  if (items.length === 0)
+    return (
+      <div style={{ padding: "80px" }}>
+        <h1>Cart</h1>
+        <p>Your cart is empty 🛒</p>
+      </div>
     );
-    save(next);
-  }
-
-  function dec(id: number) {
-    const next = cart.map((it) =>
-      it.id === id ? { ...it, quantity: Math.max(1, it.quantity - 1) } : it
-    );
-    save(next);
-  }
-
-  function removeItem(id: number) {
-    const next = cart.filter((it) => it.id !== id);
-    save(next);
-  }
-
-  function clear() {
-    save([]);
-  }
 
   return (
-    <div
-      style={{ padding: 40, maxWidth: 900, margin: "0 auto", backgroundColor: "#f6f7fb", minHeight: "100vh",}}
-    >
-      <h1>Cart</h1>
+    <div style={{ padding: "80px" }}>
+      <h1 style={{ fontSize: "40px", marginBottom: "30px" }}>Cart</h1>
 
-      {cart.length === 0 ? (
-        <p>Your cart is empty.</p>
-      ) : (
-        <>
-          {cart.map((item) => (
-            <div key={item.id}style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, background: "#fff", padding: 12, borderRadius: 12, marginTop: 12,}}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <img src={item.img} alt={item.name} style={{ width: 70, height: 70, objectFit: "cover", borderRadius: 12 }}/>
-                <div>
-                  <div style={{ fontWeight: 700 }}>{item.name}</div>
-                  <div>${item.price.toFixed(2)}</div>
-                </div>
-              </div>
+      {items.map((item, index) => (
+        <div
+          key={index}
+          style={{
+            display: "flex",
+            gap: "30px",
+            alignItems: "center",
+            padding: "25px",
+            border: "1px solid #ddd",
+            borderRadius: "14px",
+            marginBottom: "20px",
+            maxWidth: "900px",
+          }}
+        >
+          <img
+            src={item.image}
+            alt={item.name}
+            style={{
+              width: "160px",
+              height: "120px",
+              objectFit: "contain",
+              borderRadius: "10px",
+              background: "#f8f8f8",
+              padding: "10px",
+            }}
+          />
 
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button className="qty-btn" onClick={() => dec(item.id)}>
-                  -
-                </button>
+          <div style={{ flex: 1 }}>
+            <h2 style={{ margin: 0 }}>{item.name}</h2>
 
-                <span className="qty-number">{item.quantity}</span>
+            <p style={{ margin: "8px 0" }}>
+              <b>Price:</b> {item.price}
+            </p>
 
-                <button className="qty-btn" onClick={() => inc(item.id)}>
-                  +
-                </button>
+            <p style={{ margin: "6px 0" }}>
+              <b>Color:</b> {item.color}
+            </p>
 
-                <button className="remove-btn" onClick={() => removeItem(item.id)}>
-                  Remove
-                </button>
-              </div>
+            <p style={{ margin: "6px 0" }}>
+              <b>Size:</b> {item.size}
+            </p>
+
+            {/* Quantity */}
+            <div style={{ display: "flex", gap: "12px", marginTop: "12px" }}>
+              <button onClick={() => decreaseQty(index)}>➖</button>
+              <b>{item.quantity}</b>
+              <button onClick={() => increaseQty(index)}>➕</button>
             </div>
-          ))}
-
-          <div
-            style={{ marginTop: 16, background: "#fff", padding: 12, borderRadius: 12, display: "flex", justifyContent: "space-between", alignItems: "center", }}>
-            <strong>Total: ${total.toFixed(2)}</strong>
-
-            <button className="clear-btn" onClick={clear}>
-              Clear Cart
-            </button>
           </div>
-        </>
-      )}
+
+          {/* Remove */}
+          <button
+            onClick={() => removeItem(index)}
+            style={{
+              background: "transparent",
+              border: "none",
+              fontSize: "18px",
+              cursor: "pointer",
+              color: "red",
+            }}
+          >
+            Remove
+          </button>
+        </div>
+      ))}
+
+      <h2 style={{ marginTop: "40px" }}>Total: ${total}</h2>
     </div>
   );
 }

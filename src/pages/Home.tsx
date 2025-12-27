@@ -1,6 +1,17 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
+
+  const goToProductsSmooth = () => {
+    document.body.classList.add("page-fade-out"); // تأثير خروج
+
+    setTimeout(() => {
+      navigate("/products");
+      document.body.classList.remove("page-fade-out"); // يرجع الجسم طبيعي
+    }, 400); // وقت الانتقال 0.4 ثانية
+  };
+
   return (
     <div>
       {/* HERO */}
@@ -15,15 +26,11 @@ function Home() {
 
           <p className="hero__subtitle">Fun styles for Men, Women & Kids</p>
 
-          {/* HERO BUTTONS (linked to router) */}
+          {/* HERO BUTTONS */}
           <div className="hero__buttons">
-            <Link to="/products" className="btn btn--primary">
+            <button onClick={goToProductsSmooth} className="btn btn--primary">
               Shop eyeglasses
-            </Link>
-
-            <Link to="/login" className="btn btn--secondary">
-              Start with a quiz
-            </Link>
+            </button>
           </div>
         </div>
 
@@ -66,37 +73,31 @@ function Home() {
           <div className="product-card">
             <img src="/p1.jpg" alt="Aviator Sunglasses" />
             <h4>Aviator Sunglasses</h4>
-            
           </div>
 
           <div className="product-card">
             <img src="/p2.jpg" alt="Classic Wire Frame" />
             <h4>Classic Wire Frame</h4>
-            
           </div>
 
           <div className="product-card">
             <img src="/p3.jpg" alt="Square Black Frame" />
             <h4>Square Black Frame</h4>
-            
           </div>
 
           <div className="product-card">
             <img src="/p4.jpg" alt="Modern Blue Frame" />
             <h4>Modern Blue Frame</h4>
-            
           </div>
 
           <div className="product-card">
             <img src="/p5.jpg" alt="Retro Round Gold" />
             <h4>Retro Round Gold</h4>
-            
           </div>
 
           <div className="product-card">
             <img src="/p6.jpg" alt="Cat Eye Frame" />
             <h4>Cat Eye Frame</h4>
-            
           </div>
         </div>
       </section>
